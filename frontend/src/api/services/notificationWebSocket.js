@@ -1,8 +1,8 @@
 
 import { Client } from "@stomp/stompjs";
 
-const WS_URL = `${window.location.protocol}//${window.location.host}/ws-notifications`;
-
+const WS_URL =
+    "wss://realestate-notification-service.onrender.com/ws-notifications";
 export function connectNotificationWebSocket(email, onNotification) {
     if (!email) {
         throw new Error("User email is required for notifications");
