@@ -1,6 +1,7 @@
 package com.sahil.realestateai.exception;
 
 import java.time.LocalDateTime;
+
 import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
@@ -11,9 +12,13 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 
 import com.sahil.realestateai.dto.ErrorResponseDto;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+	private static final Logger log =
+	        LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler(PropertyNotFoundException.class)
     public ResponseEntity<ErrorResponseDto> handlePropertyNotFound(
@@ -169,10 +174,17 @@ public class GlobalExceptionHandler {
 
         return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
     }
+    
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponseDto> handleGeneralException(
             Exception ex,
             WebRequest webRequest) {
+
+        log.error(
+                "Unhandled exception occurred. Request: {}",
+                webRequest.getDescription(false),
+                ex
+        );
 
         ErrorResponseDto response = new ErrorResponseDto(
                 webRequest.getDescription(false),
